@@ -1,0 +1,18 @@
+# Cubicle
+
+Every agent gets its own computer. You see everything it does.
+
+Early work in progress. Private until it's released as open source.
+
+## Local dev loop
+Requires Docker, kind, kubectl and make. `make up` downloads pinned gVisor and agent-sandbox releases, both checksum- or version-pinned.
+
+```bash
+make up      # fresh kind cluster + gVisor RuntimeClass "sandbox-local" + agent-sandbox controller
+make smoke   # create a sandbox, prove it runs on gVisor, exec, write/read a file, delete
+make down    # delete the cluster
+```
+
+Layout: `infra/` (local cluster now, Terraform later) · `api/` (Go control API) · `mcp/` (MCP server) · `scripts/` · `docs/decisions/` (technical decision records).
+
+See [docs/decisions/001-runtime.md](docs/decisions/001-runtime.md) for versions, timings and rough edges.
